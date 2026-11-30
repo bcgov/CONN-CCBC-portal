@@ -381,6 +381,27 @@ export const getTableConfig = (tableName: string, assessmentType?: string) => {
       ],
       overrideParent: 'applicationInternalNotes',
     },
+    application_internal_description: {
+      schema: {
+        applicationInternalDescription: {
+          properties: {
+            description: { title: 'Project Description', type: 'string' },
+          },
+        },
+      },
+      excludedKeys: [
+        'id',
+        'application_id',
+        'created_by',
+        'created_at',
+        'updated_by',
+        'updated_at',
+        'archived_by',
+        'archived_at',
+        'user_info',
+      ],
+      overrideParent: 'applicationInternalDescription',
+    },
     application_fnha_contribution: {
       schema: fnhaContribution,
       excludedKeys: [

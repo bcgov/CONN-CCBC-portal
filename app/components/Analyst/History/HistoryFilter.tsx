@@ -34,6 +34,7 @@ const typeLabelMappings: Record<string, string> = {
   application_fnha_contribution: 'FNHA Contribution',
   application_pending_change_request: 'Pending change request',
   application_internal_notes: 'Internal Notes',
+  application_internal_description: 'Project Description',
 };
 
 export const getLabelForType = (type: string) =>

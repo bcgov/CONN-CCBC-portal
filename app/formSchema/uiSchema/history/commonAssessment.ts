@@ -9,6 +9,9 @@ const commonAssessment = {
     title: 'Progress',
     default: 'Not started',
   },
+  notesAndConsiderations: {
+    title: 'Notes & Considerations',
+  },
 };
 
 export default commonAssessment;

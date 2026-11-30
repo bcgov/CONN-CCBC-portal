@@ -379,10 +379,11 @@ const HistoryContent = ({
     return (
       <StyledContent data-testid="history-content-package">
         <span>
-          {displayName} {change} the application{' '}
-          {change === 'assigned' ? 'to' : 'from'}{' '}
-          <b>Package {previousPackage}</b> {change !== 'assigned' && 'to'}{' '}
-          <b>{newPackage}</b> on {createdAtFormatted}
+          {displayName} {change} the application to{' '}
+          <b>{change === 'removed' ? newPackage : `Package ${newPackage}`}</b>
+          {change !== 'assigned' && ' from '}
+          {change !== 'assigned' && <b>Package {previousPackage}</b>} on{' '}
+          {createdAtFormatted}
         </span>
       </StyledContent>
     );
@@ -525,6 +526,33 @@ const HistoryContent = ({
           }
         />
         {changeReason && <ChangeReason reason={changeReason} />}
+      </div>
+    );
+  }
+
+  if (tableName === 'application_internal_description') {
+    return (
+      <div>
+        <StyledContent data-testid="history-content-internal-description">
+          <span>
+            {displayName} updated the <b>Project Description</b> on{' '}
+            {createdAtFormatted}
+          </span>
+        </StyledContent>
+        <HistoryDetails
+          json={record}
+          prevJson={prevHistoryItem?.record || {}}
+          excludedKeys={
+            getTableConfig('application_internal_description')?.excludedKeys ||
+            []
+          }
+          diffSchema={
+            getTableConfig('application_internal_description')?.schema
+          }
+          overrideParent={
+            getTableConfig('application_internal_description')?.overrideParent
+          }
+        />
       </div>
     );
   }
