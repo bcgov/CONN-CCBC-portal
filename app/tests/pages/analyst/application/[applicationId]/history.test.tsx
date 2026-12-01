@@ -4023,6 +4023,86 @@ const mockChildMergeHistoryPayload = {
   },
 };
 
+const historyNode = (
+  tableName: string,
+  createdAt: string,
+  record: Record<string, any>
+) => ({
+  applicationId: 1,
+  createdAt,
+  createdBy: 2,
+  externalAnalyst: null,
+  familyName: 'Bar',
+  item: null,
+  givenName: 'Foo',
+  op: 'INSERT',
+  record: {
+    application_id: 1,
+    created_by: 2,
+    created_at: createdAt,
+    ...record,
+  },
+  oldRecord: null,
+  recordId: `${tableName}-${createdAt}`,
+  sessionSub: 'test-session-sub@idir',
+  tableName,
+});
+
+const mockPackageAndDescriptionHistoryPayload = {
+  Query() {
+    return {
+      session: {
+        sub: 'mockUser@ccbc_auth_user',
+      },
+      applicationByRowId: {
+        history: {
+          nodes: [
+            {
+              ...historyNode('application_status', '2024-01-01T09:00:00Z', {
+                id: 1,
+                status: 'received',
+              }),
+              item: 'received',
+            },
+            historyNode('application_package', '2024-01-02T09:00:00Z', {
+              id: 1,
+              package: 1,
+            }),
+            historyNode('application_package', '2024-01-03T09:00:00Z', {
+              id: 2,
+              package: 2,
+            }),
+            historyNode('application_package', '2024-01-04T09:00:00Z', {
+              id: 3,
+              package: null,
+            }),
+            historyNode(
+              'application_internal_description',
+              '2024-01-05T09:00:00Z',
+              { id: 1, description: 'Old description' }
+            ),
+            historyNode(
+              'application_internal_description',
+              '2024-01-06T09:00:00Z',
+              { id: 2, description: 'New description' }
+            ),
+          ],
+        },
+        formData: {
+          jsonData: {
+            projectInformation: {
+              projectTitle: 'originalProjectTitle',
+            },
+            organizationProfile: {
+              organizationName: 'originalOrganizationName',
+            },
+          },
+        },
+      },
+    };
+  },
+};
+
 const pageTestingHelper = new PageTestingHelper<historyQuery>({
   pageComponent: History,
   compiledQuery: compiledhistoryQuery,
@@ -4674,6 +4754,54 @@ describe('The index page', () => {
     const parentCells = parentRow.querySelectorAll('td');
     expect(parentCells[1]).toHaveTextContent('CCBC-000042');
     expect(parentCells[2]).toHaveTextContent('N/A');
+  });
+
+  it('shows the new package before the previous package when updated', async () => {
+    pageTestingHelper.loadQuery(mockPackageAndDescriptionHistoryPayload);
+    pageTestingHelper.renderPage();
+
+    const packageHistory = screen.getAllByTestId('history-content-package');
+    expect(packageHistory).toHaveLength(3);
+    expect(packageHistory[1]).toHaveTextContent(
+      'Foo Bar updated the application to Package 2 from Package 1 on'
+    );
+    expect(packageHistory[2]).toHaveTextContent(
+      'Foo Bar assigned the application to Package 1 on'
+    );
+  });
+
+  it('shows the correct history for removing a package', async () => {
+    pageTestingHelper.loadQuery(mockPackageAndDescriptionHistoryPayload);
+    pageTestingHelper.renderPage();
+
+    expect(
+      screen.getAllByTestId('history-content-package')[0]
+    ).toHaveTextContent(
+      'Foo Bar removed the application to Unassigned from Package 2 on'
+    );
+  });
+
+  it('shows the correct history for updating the project description', async () => {
+    pageTestingHelper.loadQuery(mockPackageAndDescriptionHistoryPayload);
+    pageTestingHelper.renderPage();
+
+    const descriptionHistory = screen.getAllByTestId(
+      'history-content-internal-description'
+    );
+    expect(descriptionHistory).toHaveLength(2);
+    expect(descriptionHistory[0]).toHaveTextContent(
+      'Foo Bar updated the Project Description on'
+    );
+
+    const diffTable = within(
+      descriptionHistory[0].closest('td') as HTMLTableCellElement
+    ).getByTestId('diff-table');
+    const descriptionRow = within(diffTable)
+      .getByText('Project Description')
+      .closest('tr') as HTMLTableRowElement;
+    const cells = descriptionRow.querySelectorAll('td');
+    expect(cells[1]).toHaveTextContent('New description');
+    expect(cells[2]).toHaveTextContent('Old description');
   });
 });
 
