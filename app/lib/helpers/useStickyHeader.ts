@@ -28,7 +28,7 @@ export default function useStickyHeader(
       },
       {
         root: null,
-        rootMargin: `-${offSet + (banner?.offsetHeight ?? 0)}px 0px 0px 0px`,
+        rootMargin: `-${offSet + extraOffset}px 0px 0px 0px`,
         threshold: 0,
       }
     );
@@ -37,7 +37,7 @@ export default function useStickyHeader(
     return () => {
       io.disconnect();
     };
-  }, [sentinelId, offSet]);
+  }, [sentinelId, offSet, extraOffset]);
 
   return { showCompact, extraOffset };
 }

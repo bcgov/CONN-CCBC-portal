@@ -38,6 +38,19 @@ interface Props {
   query: any;
 }
 
+// Header edits (project ID, status) don't ask for a reason, so the record
+// still holds the previous one.
+const isHeaderEdit = ({ record, oldRecord }) => {
+  if (record?.project_number !== oldRecord?.project_number) return true;
+  const { projectStatus, ...rest } = record?.json_data ?? {};
+  const { projectStatus: oldProjectStatus, ...oldRest } =
+    oldRecord?.json_data ?? {};
+  return (
+    projectStatus !== oldProjectStatus &&
+    JSON.stringify(rest) === JSON.stringify(oldRest)
+  );
+};
+
 const CbcHistoryTable: React.FC<Props> = ({ query }) => {
   const { cbcByRowId } = useFragment<CbcHistoryTable_query$key>(
     graphql`
@@ -154,9 +167,7 @@ const CbcHistoryTable: React.FC<Props> = ({ query }) => {
                   : historyItem.oldRecord
               }
               changeReason={
-                // header edits (status, project ID) carry over the previous change_reason
-                historyItem.record?.change_reason ===
-                historyItem.oldRecord?.change_reason
+                isHeaderEdit(historyItem)
                   ? ''
                   : historyItem.record?.change_reason
               }
