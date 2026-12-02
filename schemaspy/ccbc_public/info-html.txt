@@ -1,4 +1,4 @@
-date=2026-12-01 14:53:36+0000
+date=2026-12-02 15:56:02+0000
 os=Linux 7.0.0-1020-azure
 schemaspy-version=7.0.2
 schemaspy-revision=v7.0.2
