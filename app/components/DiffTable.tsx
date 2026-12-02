@@ -89,7 +89,7 @@ const handleNullForComparison = (value) => {
     return 'N/A';
   }
   return value;
-}
+};
 
 const handleRow = (
   schema,
@@ -104,7 +104,7 @@ const handleRow = (
   if (excludedKeys.some((e) => key === e)) {
     return rows;
   }
-  if (handleNullForComparison(newValue) === handleNullForComparison(oldValue)){
+  if (handleNullForComparison(newValue) === handleNullForComparison(oldValue)) {
     return rows;
   }
   if (schema[parentObject]?.properties[key]?.requiresHeading) {
@@ -239,6 +239,15 @@ const generateDiffTable = (
     entries.forEach(([key, value]) => {
       const normalizedKey = sanitizedKey(key);
       if (excludedKeys.includes(normalizedKey)) {
+        return;
+      }
+      // e.g. phase changed from '2' to ['4c'], already rendered with __old
+      if (
+        key === '__new' &&
+        '__old' in object &&
+        Array.isArray(value) &&
+        typeof value[0] !== 'object'
+      ) {
         return;
       }
       if (typeof value === 'object' && value !== null) {

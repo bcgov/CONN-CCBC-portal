@@ -153,7 +153,13 @@ const CbcHistoryTable: React.FC<Props> = ({ query }) => {
                     }
                   : historyItem.oldRecord
               }
-              changeReason={historyItem.record?.change_reason}
+              changeReason={
+                // header edits (status, project ID) carry over the previous change_reason
+                historyItem.record?.change_reason ===
+                historyItem.oldRecord?.change_reason
+                  ? ''
+                  : historyItem.record?.change_reason
+              }
               tableName={historyItem.tableName}
               createdAt={historyItem.createdAt}
               updatedAt={historyItem.record?.updated_at}

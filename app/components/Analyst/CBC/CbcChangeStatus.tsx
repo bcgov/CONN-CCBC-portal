@@ -95,6 +95,7 @@ const CbcChangeStatus: React.FC<Props> = ({
               ...queryFragment?.cbcDataByCbcId?.edges[0].node.jsonData,
               projectStatus: convertToCbcStatus(newStatus),
             },
+            changeReason: '',
           },
         },
       },

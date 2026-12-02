@@ -292,6 +292,111 @@ describe('Cbc History', () => {
     expect(screen.getByText(/These are change reasons/)).toBeInTheDocument();
   });
 
+  it('does not show the previous change reason when the project ID is updated', async () => {
+    const baseRecord = {
+      id: 8,
+      cbc_id: 5,
+      json_data: { projectTitle: 'This is a project title' },
+      created_at: '2024-05-24T13:39:54.330442-04:00',
+      archived_at: null,
+      archived_by: null,
+      sharepoint_timestamp: '2024-05-24T13:22:54-04:00',
+    };
+    pageTestingHelper.loadQuery({
+      Query() {
+        return {
+          cbcByRowId: {
+            projectNumber: 5678,
+            rowId: 1,
+            history: {
+              nodes: [
+                {
+                  record: {
+                    ...baseRecord,
+                    updated_at: '2024-09-07T10:30:31.905653-04:00',
+                    updated_by: 100,
+                    // stale reason carried over by the FK cascade
+                    change_reason: 'Stale reason from previous edit',
+                    project_number: 5678,
+                  },
+                  oldRecord: {
+                    ...baseRecord,
+                    updated_at: '2024-09-06T10:30:31.905653-04:00',
+                    updated_by: 100,
+                    change_reason: 'Stale reason from previous edit',
+                    project_number: 1234,
+                  },
+                  op: 'UPDATE',
+                  tableName: 'cbc_data',
+                  ccbcUserByCreatedBy: {
+                    givenName: 'Tony',
+                    familyName: 'User',
+                  },
+                },
+              ],
+            },
+          },
+          session: {
+            sub: 'asdf@idir',
+          },
+        };
+      },
+    });
+    pageTestingHelper.renderPage();
+
+    expect(screen.queryByText(/Reason for change:/)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/Stale reason from previous edit/)
+    ).not.toBeInTheDocument();
+  });
+
+  it('does not show a __new row when phase changes from string to array', async () => {
+    const baseRecord = {
+      id: 8,
+      cbc_id: 5,
+      created_at: '2024-05-24T13:39:54.330442-04:00',
+      change_reason: null,
+      project_number: 1234,
+    };
+    pageTestingHelper.loadQuery({
+      Query() {
+        return {
+          cbcByRowId: {
+            projectNumber: 1234,
+            rowId: 1,
+            history: {
+              nodes: [
+                {
+                  record: {
+                    ...baseRecord,
+                    json_data: { phase: ['4c'] },
+                    updated_at: '2024-09-07T10:30:31.905653-04:00',
+                  },
+                  oldRecord: {
+                    ...baseRecord,
+                    json_data: { phase: '2' },
+                    updated_at: '2024-09-06T10:30:31.905653-04:00',
+                  },
+                  op: 'UPDATE',
+                  tableName: 'cbc_data',
+                  ccbcUserByCreatedBy: {
+                    givenName: 'Tony',
+                    familyName: 'User',
+                  },
+                },
+              ],
+            },
+          },
+          session: { sub: 'asdf@idir' },
+        };
+      },
+    });
+    pageTestingHelper.renderPage();
+
+    expect(screen.getByText('Project Phase')).toBeInTheDocument();
+    expect(screen.queryByText('__new')).not.toBeInTheDocument();
+  });
+
   it('shows application merge history for system updates', async () => {
     pageTestingHelper.loadQuery();
     pageTestingHelper.renderPage();
