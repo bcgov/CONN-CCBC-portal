@@ -7,9 +7,6 @@ const permittingSchema = {
       decision: {
         title: 'Flags',
       },
-      notesAndConsiderations: {
-        title: 'Notes & Considerations',
-      },
     },
   },
 };

@@ -61,6 +61,7 @@ const iconMap = {
   application_fnha_contribution: faDollarSign,
   application_pending_change_request: faHourglass,
   application_internal_notes: faStickyNote,
+  application_internal_description: faClipboardList,
 };
 
 interface Props {

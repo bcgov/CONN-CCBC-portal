@@ -889,3 +889,4 @@ mutations/archive_application_claims_data [mutations/archive_application_claims_
 @1.300.8 2026-07-02T12:58:35Z CCBC Service Account <116113628+ccbc-service-account@users.noreply.github.com> # release v1.300.8
 functions/session [functions/session@1.300.8] 2026-07-29T23:21:40Z RRanath <rumesha.ranathunga@gov.bc.ca> # sanitize non-uuid jti and session_state claims for keycloak 26.6
 tables/feature_flag 2026-08-18T14:59:49Z RRanath <rumesha.ranathunga@gov.bc.ca> # add table feature_flag for internally-managed feature flags
+computed_columns/application_history [computed_columns/application_history@1.300.8] 2026-11-30T22:03:25Z RRanath <rumesha.ranathunga@gov.bc.ca> # add internal description history
