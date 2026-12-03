@@ -19,10 +19,16 @@ export default function useStickyHeader(
     if (!el) return undefined;
 
     const io = new IntersectionObserver(
-      ([entry]) => setShowCompact(!entry.isIntersecting),
+      ([entry]) => {
+        setShowCompact(!entry.isIntersecting);
+        // banner can render after mount, so re-measure it here
+        setExtraOffset(
+          document.getElementById('environment-banner')?.offsetHeight ?? 0
+        );
+      },
       {
         root: null,
-        rootMargin: `-${offSet + (banner?.offsetHeight ?? 0)}px 0px 0px 0px`,
+        rootMargin: `-${offSet + extraOffset}px 0px 0px 0px`,
         threshold: 0,
       }
     );
@@ -31,7 +37,7 @@ export default function useStickyHeader(
     return () => {
       io.disconnect();
     };
-  }, [sentinelId, offSet]);
+  }, [sentinelId, offSet, extraOffset]);
 
   return { showCompact, extraOffset };
 }

@@ -271,6 +271,7 @@ describe('The application header component', () => {
             jsonData: {
               projectStatus: 'Agreement Signed',
             },
+            changeReason: '',
           },
         },
       }
@@ -310,6 +311,7 @@ describe('The application header component', () => {
             jsonData: {
               projectStatus: 'Withdrawn',
             },
+            changeReason: '',
           },
         },
       }
