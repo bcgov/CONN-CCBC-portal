@@ -1,3 +1,9 @@
+## [1.301.14](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.13...v1.301.14) (2026-12-03)
+
+### Bug Fixes
+
+- small global bugs ([3bcecd8](https://github.com/bcgov/CONN-CCBC-portal/commit/3bcecd83700b1be33b030283cbcaaa4dff45115a))
+
 ## [1.301.13](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.12...v1.301.13) (2026-12-03)
 
 ## [1.301.12](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.11...v1.301.12) (2026-11-27)
