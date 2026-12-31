@@ -1,3 +1,5 @@
+## [1.301.16](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.15...v1.301.16) (2026-12-31)
+
 ## [1.301.15](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.14...v1.301.15) (2026-12-24)
 
 ## [1.301.14](https://github.com/bcgov/CONN-CCBC-portal/compare/v1.301.13...v1.301.14) (2026-12-03)
